@@ -1,9 +1,11 @@
 # Sources
 
-All from https://claude.dev/blog/ (full sitemap as of 2026-11-25). Append `.md` to a post URL for clean markdown.
+All from https://claude.dev/blog/ (full sitemap as of 2026-12-09). Append `.md` to a post URL for clean markdown.
 
 | Date | Post | Feeds |
 |---|---|---|
+| 2026-12-08 | [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) | code-review |
+| 2026-12-08 | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) | tools-and-harness, context-engineering |
 | 2026-11-24 | [A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/) | shipping-prs, code-review |
 | 2026-11-17 | [Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests](https://claude.dev/blog/chaos-loop-claude-docs-launch/) | measure-and-climb, long-runs |
 | 2026-11-16 | [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) | verification |

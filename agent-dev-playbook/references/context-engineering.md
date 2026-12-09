@@ -29,7 +29,7 @@ The prompt is a small slice of what Claude sees. The rest — system prompt, CLA
 - Design requests: list the *specific* defaults you don't want (cream backgrounds, italic accent words, "01/02/03" section labels, mono labels, pill buttons). "Avoid generic" just swaps one default for another. Iterate by adding to the list.
 - Attach charts/screenshots rather than retyping numbers; ask spatial questions.
 - Research: "Mark anything you couldn't confirm and say where you looked."
-- Migrating prompts from older models: strip workaround cruft ("do not be lazy", refusal steering, retry shims, mandatory N-step rituals, scratchpad rules, verify-twice rules, contradictory instructions). `/claude-api prompt-audit` and `/doctor` automate this. One benchmark saw ~9% extra cost reduction from the audit alone.
+- Migrating prompts from older models: strip workaround cruft ("do not be lazy", refusal steering, retry shims, mandatory N-step rituals, scratchpad rules, verify-twice rules, contradictory instructions). `/doctor prompt-audit` (CLAUDE.md, skills) and `/claude-api prompt-audit` / `harness-audit` (Platform harnesses) automate this; full anti-pattern list with costs in `tools-and-harness.md`. One benchmark saw ~9% extra cost reduction from the audit alone.
 - In long chat projects where follow-ups feel slow, add "treat earlier answers as settled unless I ask or point out a problem." Leave it out of long-analysis projects where later steps may expose earlier errors.
 
 ## Simplify pass checklist
