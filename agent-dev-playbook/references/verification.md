@@ -16,7 +16,8 @@ Avoid first: **flaky** tests train the agent to rerun instead of fix; **slow** t
 
 - Running the app end to end matters more than tests. Chrome extension for web, iOS/Android MCP for mobile, computer use for desktop, run the service locally for backend.
 - Codify how to start/drive the app as a skill named **`verify`** in `.claude/skills/`, placed as close to the relevant code as possible; as many as needed. Claude uses it before committing. It's the smoke-test harness: have Claude iterate on and stress-test it until it's fast and reliable.
-- **Cheap checks first.** Tests, build, linter before opening a PR so shared review/CI time isn't spent on locally catchable bugs. Enforce with a hook that runs tests when Claude finishes, or a `/goal` of a passing suite.
+- **Cheap checks first.** Tests, build, linter before opening a PR so shared review/CI time isn't spent on locally catchable bugs. Enforce with a Stop hook that runs `scripts/check.sh` (must exit **2** to send Claude back; exit 1 counts as a broken hook and Claude just stops; full script in `unattended-setup.md`), or a `/goal` of a passing suite.
+- **Acceptance tests first.** Before code changes, have Claude write a small set of outside-in tests for "done" (say what could look fine but be wrong), show which fail today, then stop for your review. Commit them and add `Edit(/tests/acceptance/**)` to `deny` so they can't be edited to pass.
 - **Failures route humans.** Claude runs checks and fixes failures; still failing after 3 rounds → stop and bring in a person.
 - **Flaky tests:** no skipping, added sleeps or retry-until-green. If no root cause is found, delete the test and write down why.
 

@@ -43,6 +43,8 @@ Prefilled session URL: `claude.ai/code?prompt=...&repositories=org/repo`.
 - **SessionStart hook** in repo `.claude/settings.json` for `npm install` etc. (same locally and cloud); gate with `CLAUDE_CODE_REMOTE`.
 - Env vars are visible to everyone using the environment; use the environment's API credentials (key attached outside the VM per host) instead of secret vars.
 - Only repo config travels (`CLAUDE.md`, rules, skills, agents, commands, `.mcp.json`); `~/.claude` doesn't. Put test commands in CLAUDE.md.
+- Environment has four knobs: network access (None / **Limited** default / Full; Limited = built-in list when **Allow package managers** is checked + your **Allowed domains**), setup script, env vars (Claude-readable, test values only), **network secrets** (key injected after the request leaves the VM, Claude never sees it). GitHub, your connectors, the Anthropic API and network-secret hosts stay reachable even on None. For private code, uncheck Allow package managers (anyone can upload to some default hosts). Pick the env from the CLI once with `/remote-env`. Ask Claude to run `check-tools` to list installed tools.
+- Setup-script failure: web/desktop/mobile sessions start anyway without the failed part; CLI/Slack may fail to start. Without the GitHub App, `--cloud` uploads the local repo including uncommitted tracked changes. Repo deny rules and hooks only apply in single-repo sessions, and Project threads don't load them at all (see `unattended-setup.md`). Your `~/.claude/settings.json` (e.g. `autoMode` trust) doesn't travel.
 - GitHub token never enters the VM: a proxy holds it; session gets a short-lived credential that pushes only to its own branch.
 
 ## Connecting GitHub
