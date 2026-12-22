@@ -1,6 +1,6 @@
 # Models and effort
 
-Sources: "Which Claude model should you build with?" (Nov 2026); "Spending your effort" (Sep 2026); "What a task costs on Opus 5.5"; "Building with Claude Sonnet 5.5" (Sep 2026); "Getting the most out of Opus 5.5". Model lineup reflects Nov 2026 — verify current IDs.
+Sources: "Which Claude model should you build with?" (Nov 2026); "Spending your effort" (Sep 2026); "What a task costs on Opus 5.5"; "Building with Claude Sonnet 5.5" (Sep 2026); "Getting the most out of Opus 5.5"; "Getting the most out of Opus 5.6" (Dec 2026). Lineup table and benchmark figures reflect Nov 2026 (Opus 5.5) — Opus 5.6 launched Dec 2026; verify current IDs and prices.
 
 ## Which model
 
@@ -8,15 +8,39 @@ Sources: "Which Claude model should you build with?" (Nov 2026); "Spending your 
 |---|---|
 | Lookups, search/summarize subagents, log reading, "where is X defined" | Haiku / Sonnet |
 | Well-scoped everyday coding, fast iteration, repeated well-defined agent tasks, polished docs/slides/sheets | Sonnet 5.5 (`claude-sonnet-5-5`) |
-| Supervised daily driving: multi-file features, debugging, review with edits; long-horizon agentic work | Opus 5.5 (`claude-opus-5-5`) |
-| Unsupervised long runs, no existing pattern, large migrations/refactors, leading many subagents, deep research, hardest coding/finance/science | Fable 5.2 (`claude-fable-5-2`) |
+| Supervised daily driving: multi-file features, debugging, review with edits; long-horizon agentic work | Opus 5.6 (successor to `claude-opus-5-5`) at `medium` |
+| Drawings, screenshots, sketches, 3D/animation, computer use (precise mouse); open problems with a score to beat | Opus 5.6 |
+| Days of unattended work, no existing pattern, large migrations/refactors, leading many subagents, deep research, hardest coding/finance/science | Fable 5.2 (`claude-fable-5-2`) |
 | Classification, routing, extraction at volume; cheap subagents | Haiku 5.5 (`claude-haiku-5-5`) |
 
-- Default: start on Opus 5.5 at `medium`. Clear spec ≠ Sonnet: migrations/perf work can be hard enough for Opus or Fable.
+- Default: start on Opus 5.6 at `medium`. Clear spec ≠ Sonnet: migrations/perf work can be hard enough for Opus or Fable. A prompt already working well on Opus 5.5: run both and compare time and cost before switching (5.6 checks more, so many tasks run longer).
+- Fast back-and-forth where you read every response: Opus 5.6 or Sonnet at `low` — you are the check.
 - Escalate to Fable when Opus 5.5 at `high` still falls short (or xhigh hits the same problem twice); before pushing Opus past `high`, test Fable 5.2 at lower effort; switch back once solved.
 - Past `high`, one more effort level can cost as much as a bigger model — compare both. FrontierCode 2.0: Fable 5.2 `high` ≈ Opus 5.5 `max` (45.3 vs 45.5%) at ~half the cost/task. Terminal-Bench 3.0: Fable 5.1 `max` 58.0% < Opus 5.5 `high` 58.9% at 2× tokens.
 - Escalation order when a model isn't good enough: (1) give it self-verification, (2) raise effort one level, (3) next model up at *lower* effort.
 - Cheapest pattern when outcomes are checkable: run everything at `low`, re-run failures at `high` (SWE-bench Pro subset, Opus 5.5: ~97% at ~$0.17/task vs 95.3% at $0.29 all-`high`). Opus 5.5 `medium` ≈ −2.5 pts at ~70% of `high` cost; `low` ≈ −8 pts at ~⅓; `xhigh` ≈ +1.4 pts at 2.5×.
+
+## Opus 5.6 (Dec 2026)
+
+Same-prompt comparisons from the launch guide; small run counts, Anthropic's own demos.
+
+- **Vision:** 12 repair drawings → bid sheet, 31/31 checked quantities right in 5/5 runs (5.5 misread a 25 ft cornice as 15). Works out which elevation each sheet shows and flags sheets that disagree.
+- **Computer use:** 144-piece on-screen jigsaw 5/5 in 13–17 min (5.5: 0/5, 27–43 pieces); 300-piece: 300 vs 28 placed.
+- **Unprompted better approaches:** 1-hour chess engine at `medium` — trained its own small eval network from self-play in every run; won 98/100 vs 5.5's engines, 93/100 vs Fable 5.2's. Soccer-robot sim: 126/144 vs 5.5, 112/144 vs Fable 5.2.
+- **Mid-task requirement changes:** reworked circuit board passed all 70 checks in 3/5 runs at `max` (4/5 after one review round); 5.5: 0/5.
+- **Perf work on an existing repo** (Python-Markdown, `medium`): found the biggest slowdown 5/5 (5.5: 2/5), 4–11 min a run.
+- **Cost of this:** more self-checking, and it waits for checks to finish — tell it how much testing you want (`long-runs.md`).
+- Effort: start at `medium` (default); levels don't map from 5.5, re-sweep. `low` for anything you can check quickly.
+- Fable 5.2 remains the pick for leading large agent teams and multi-day unattended work despite losing these head-to-heads.
+- New safeguards can block legitimate tasks; Claude Code usually switches model and continues. Report false blocks with `/feedback`.
+
+**Own-harness API settings** (Claude Code handles these):
+- `max_tokens` 128,000 + streaming for agentic coding; unseen thinking still counts and a low cap cuts long turns short.
+- Compaction budget ≥ 16,000 tokens, 64,000 at `xhigh`/`max` — summaries are longer than 5.5's; too tight can yield no summary at all.
+- Thinking summaries arrive only when a block completes (not streamed). For progress UIs use beta header `thinking-token-count-2026-05-13` for a running thinking-token count.
+- Sending thinking back: don't modify earlier messages, tools or the system prompt — validated on all accounts, 400 on any change.
+- Check `stop_reason` before parsing structured output; `schema_enforcement_failed` = possibly incomplete, resubmit.
+- Research agents (not coding agents): it reads more sources and longer tool outputs than needed. System prompt that cut cost: "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them."
 
 ## Lineup (API list prices, per M tokens)
 

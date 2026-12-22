@@ -1,9 +1,10 @@
 # Sources
 
-All from https://claude.dev/blog/ (full sitemap as of 2026-12-17). Append `.md` to a post URL for clean markdown.
+All from https://claude.dev/blog/ (full sitemap as of 2026-12-22). Append `.md` to a post URL for clean markdown.
 
 | Date | Post | Feeds |
 |---|---|---|
+| 2026-12-21 | [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | models-and-effort, long-runs, context-engineering, caching-and-cost |
 | 2026-12-16 | [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) | unattended-setup, context-engineering, cloud-sessions, verification |
 | 2026-12-08 | [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) | code-review |
 | 2026-12-08 | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) | tools-and-harness, context-engineering |

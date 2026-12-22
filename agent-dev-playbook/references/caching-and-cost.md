@@ -18,7 +18,8 @@ Everything up to each `cache_control` breakpoint is cached; any byte change inva
 - Push updates (time, changed files, mode changes) as `<system-reminder>`-style content in the next user message/tool result, not by editing the system prompt.
 - Never change the tool set mid-session — use deferred loading stubs (`defer_loading: true` + tool search) and state-transition tools.
 - Don't switch models mid-session for a cheap question (rebuilding the cache costs more). Use a subagent with a hand-off message instead.
-- **Cache-safe forks:** side calls (compaction, summarization, skill execution) reuse the parent's exact system prompt, tools, and history, then append the new instruction. Reserve a compaction buffer. The API now has built-in compaction.
+- **Cache-safe forks:** side calls (compaction, summarization, skill execution) reuse the parent's exact system prompt, tools, and history, then append the new instruction. Reserve a compaction buffer (Opus 5.6: ≥ 16k tokens, 64k at `xhigh`/`max`, or the summary may not be produced). The API now has built-in compaction.
+- Agent often pauses > 5 min on commands/tests: consider the 1-hour cache (2× write vs 1.25×) — compare cost on your own runs first.
 - Sonnet 5.5 minimum cacheable prompt is 512 tokens. Per-message effort (beta) varies effort without busting the cache; changing top-level effort does bust it.
 
 ## What a task costs
